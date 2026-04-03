@@ -11,15 +11,31 @@ function HomeScreen() {
   const progressPercentage =
     totalHabits === 0 ? 0 : (completedHabits / totalHabits) * 100;
 
+  const currentDate = new Date();
+  const currentHour = currentDate.getHours();
+
+  const greeting =
+    currentHour < 12 ? 'Bom dia' : currentHour < 18 ? 'Boa tarde' : 'Boa noite';
+
+  const formattedDate = currentDate.toLocaleDateString('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
+  const capitalizedDate =
+    formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+
   return (
     <View style={{ flex: 1, backgroundColor: '#F5F8FC', padding: 20, paddingTop: 60 }}>
       <View style={{ marginBottom: 24 }}>
         <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#17324D' }}>
-          Bom dia, Rodrigo
+          {greeting}, Rodrigo
         </Text>
 
         <Text style={{ fontSize: 16, color: '#6E8197', marginTop: 6 }}>
-          Hoje é terça-feira, 31 de março de 2026
+          Hoje é {capitalizedDate}
         </Text>
       </View>
 
