@@ -1,24 +1,10 @@
 import { FlatList, Text, TouchableOpacity, View } from 'react-native';
-import { useState } from 'react';
+import { useAppStore } from '../store/appStore';
 import ProgressCircle from '../components/ProgressCircle';
 
 function HomeScreen() {
-  const [habits, setHabits] = useState([
-    { id: 1, name: 'Beber água', icon: '💧', frequency: 'Diariamente', time: '08:00', completed: false },
-    { id: 2, name: 'Exercitar-se', icon: '🏃', frequency: '3x por semana', time: '18:00', completed: false },
-    { id: 3, name: 'Meditar', icon: '🧘', frequency: '1x por dia', time: '07:00', completed: false },
-    { id: 4, name: 'Ler 10 páginas', icon: '📖', frequency: 'Diariamente', time: '21:00', completed: false },
-  ]);
-
-  const toggleHabit = (id: number) => {
-    setHabits((prevHabits) =>
-      prevHabits.map((habit) =>
-        habit.id === id
-          ? { ...habit, completed: !habit.completed }
-          : habit
-      )
-    );
-  };
+  const habits = useAppStore((state) => state.habits);
+  const toggleHabit = useAppStore((state) => state.toggleHabit);
 
   const totalHabits = habits.length;
   const completedHabits = habits.filter((habit) => habit.completed).length;
@@ -92,6 +78,10 @@ function HomeScreen() {
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#17324D' }}>
                 {habit.icon} {habit.name}
+              </Text>
+
+              <Text style={{ fontSize: 14, color: '#6E8197', marginTop: 6 }}>
+                {habit.frequency} • {habit.time}
               </Text>
             </View>
 
