@@ -1,13 +1,5 @@
 import { create } from 'zustand';
-
-type Habit = {
-  id: number;
-  name: string;
-  icon: string;
-  frequency: string;
-  time: string;
-  completed: boolean;
-};
+import { Habit } from '../types';
 
 type AppStore = {
   habits: Habit[];
